@@ -64,7 +64,6 @@
       transition: background-color 0.2s, color 0.2s;
     }
 
-    /* Cabeçalho */
     .navbar {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -147,7 +146,6 @@
       padding: 2rem 1rem 3.5rem;
     }
 
-    /* Hero */
     .hero {
       text-align: center;
       margin-bottom: 1.75rem;
@@ -183,7 +181,6 @@
       font-weight: 600;
     }
 
-    /* Layout Principal da Ferramenta */
     .workspace {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -208,7 +205,6 @@
       align-items: center;
     }
 
-    /* Dropzone */
     .dropzone {
       border: 2px dashed var(--border);
       border-radius: 12px;
@@ -247,7 +243,6 @@
       display: none;
     }
 
-    /* Lista de Arquivos */
     .queue-header {
       display: none;
       justify-content: space-between;
@@ -384,7 +379,6 @@
       color: var(--danger);
     }
 
-    /* Abas de Configuração */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -422,7 +416,6 @@
       display: block;
     }
 
-    /* Presets */
     .preset-list {
       display: flex;
       flex-direction: column;
@@ -472,7 +465,6 @@
       white-space: nowrap;
     }
 
-    /* Sliders Personalizados */
     .control-group {
       margin-bottom: 1rem;
     }
@@ -503,7 +495,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Tamanho Alvo */
     .target-row {
       display: flex;
       gap: 0.5rem;
@@ -537,7 +528,6 @@
       line-height: 1.4;
     }
 
-    /* Opções Extras */
     .extra-options {
       margin-top: 1.15rem;
       padding-top: 1rem;
@@ -569,7 +559,6 @@
       font-size: 0.75rem;
     }
 
-    /* Botão Principal e Progresso */
     .btn-primary {
       width: 100%;
       margin-top: 1.25rem;
@@ -604,6 +593,7 @@
       font-size: 0.8rem;
       color: var(--muted);
       margin-bottom: 0.35rem;
+      gap: 0.5rem;
     }
 
     .progress-bar {
@@ -618,10 +608,9 @@
       height: 100%;
       width: 0%;
       background: var(--primary);
-      transition: width 0.2s ease;
+      transition: width 0.15s ease;
     }
 
-    /* Resumo Geral & ZIP */
     .summary-card {
       display: none;
       margin-top: 1.25rem;
@@ -655,7 +644,6 @@
       opacity: 0.92;
     }
 
-    /* Seções Informativas */
     .section-block {
       margin-top: 3rem;
     }
@@ -725,7 +713,6 @@
       line-height: 1.5;
     }
 
-    /* Modal de Pré-visualização */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -819,7 +806,6 @@
     </section>
 
     <section class="workspace">
-      <!-- Coluna Esquerda: Upload e Lista de Arquivos -->
       <div class="panel">
         <div class="panel-title">
           <span>1. Selecione seus arquivos PDF</span>
@@ -854,7 +840,6 @@
         </div>
       </div>
 
-      <!-- Coluna Direita: Configurações e Ação -->
       <div class="panel">
         <div class="panel-title">
           <span>2. Configurações de Compressão</span>
@@ -866,7 +851,6 @@
           <button type="button" class="tab-btn" data-tab="target">Tamanho Alvo</button>
         </div>
 
-        <!-- Aba 1: Predefinições -->
         <div class="tab-pane active" id="tab-presets">
           <div class="preset-list">
             <div class="preset-card" data-dpi="150" data-quality="0.82">
@@ -895,16 +879,15 @@
           </div>
         </div>
 
-        <!-- Aba 2: Personalizado -->
         <div class="tab-pane" id="tab-custom">
           <div class="control-group">
             <div class="control-header">
               <span>Resolução da Página (DPI)</span>
               <span id="dpiVal">110 DPI</span>
             </div>
-            <input type="range" id="dpiRange" min="50" max="250" step="5" value="110" />
+            <input type="range" id="dpiRange" min="40" max="250" step="5" value="110" />
             <div class="range-hints">
-              <span>50 DPI (Mais leve)</span>
+              <span>40 DPI (Ultra leve)</span>
               <span>150 DPI</span>
               <span>250 DPI (Mais nítido)</span>
             </div>
@@ -924,24 +907,22 @@
           </div>
         </div>
 
-        <!-- Aba 3: Tamanho Alvo -->
         <div class="tab-pane" id="tab-target">
           <label class="control-header" for="targetSizeInput">
             <span>Tamanho máximo desejado por arquivo</span>
           </label>
           <div class="target-row">
-            <input type="number" id="targetSizeInput" class="target-input" min="20" value="500" />
+            <input type="number" id="targetSizeInput" class="target-input" min="20" step="any" value="1" />
             <select id="targetUnitSelect" class="target-select">
-              <option value="KB" selected>KB</option>
-              <option value="MB">MB</option>
+              <option value="KB">KB</option>
+              <option value="MB" selected>MB</option>
             </select>
           </div>
           <p class="helper-note">
-            O compressor testará automaticamente combinações progressivas de resolução e qualidade para manter o arquivo final igual ou abaixo do limite informado.
+            O compressor calcula a densidade ideal por página e ajusta a resolução e a qualidade automaticamente para tentar ficar abaixo do limite informado.
           </p>
         </div>
 
-        <!-- Opções Avançadas -->
         <div class="extra-options">
           <label class="check-row">
             <input type="checkbox" id="grayscaleCheck" />
@@ -974,7 +955,6 @@
       </div>
     </section>
 
-    <!-- Recursos -->
     <section class="section-block" id="recursos">
       <h2>Recursos Completos da Ferramenta</h2>
       <p class="section-sub">Tudo o que você precisa para otimizar documentos PDF sem instalar programas.</p>
@@ -985,7 +965,7 @@
         </div>
         <div class="feat-card">
           <h3>Tamanho Alvo Exato (KB ou MB)</h3>
-          <p>Precisa enviar um documento em um sistema público que aceita no máximo 500 KB ou 2 MB? Defina a meta e a ferramenta ajusta a compressão automaticamente.</p>
+          <p>Precisa enviar um documento em um sistema público que aceita no máximo 500 KB ou 1 MB? Defina a meta e a ferramenta ajusta a compressão automaticamente.</p>
         </div>
         <div class="feat-card">
           <h3>Processamento em Lote e ZIP</h3>
@@ -993,7 +973,7 @@
         </div>
         <div class="feat-card">
           <h3>Controle Fino de DPI e Qualidade</h3>
-          <p>Escolha entre predefinições rápidas ou ajuste manualmente o DPI (50 a 250) e a taxa de compressão JPEG conforme o tipo de documento.</p>
+          <p>Escolha entre predefinições rápidas ou ajuste manualmente o DPI (40 a 250) e a taxa de compressão JPEG conforme o tipo de documento.</p>
         </div>
         <div class="feat-card">
           <h3>Modo Escala de Cinza</h3>
@@ -1006,7 +986,6 @@
       </div>
     </section>
 
-    <!-- Como Funciona -->
     <section class="section-block" id="como-funciona">
       <h2>Como Comprimir PDFs</h2>
       <p class="section-sub">Processo simples em três etapas rápidas.</p>
@@ -1026,7 +1005,6 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="section-block" id="faq">
       <h2>Perguntas Frequentes</h2>
       <p class="section-sub">Tire suas dúvidas sobre o funcionamento do compressor.</p>
@@ -1037,7 +1015,7 @@
         </details>
         <details>
           <summary>Como funciona o modo "Tamanho Alvo"?</summary>
-          <p>Quando você informa um limite (por exemplo, 500 KB), a ferramenta realiza tentativas inteligentes reduzindo gradualmente o DPI e a qualidade da imagem até que o PDF final fique abaixo do tamanho solicitado.</p>
+          <p>Quando você informa um limite (por exemplo, 1 MB para um arquivo de 26 páginas), a ferramenta estima o orçamento de KB por página e escolhe automaticamente o DPI e a qualidade adequados para atingir a meta com o máximo de legibilidade possível.</p>
         </details>
         <details>
           <summary>Por que alguns arquivos reduzem mais do que outros?</summary>
@@ -1052,10 +1030,9 @@
   </main>
 
   <footer>
-    Criado por: Otávio Gomes - Compressor de PDF Online • Processamento 100% local, gratuito e sem limites.
+    Compressor de PDF Online • Processamento 100% local, gratuito e sem limites.
   </footer>
 
-  <!-- Modal de Pré-visualização -->
   <div class="modal-backdrop" id="previewModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -1070,7 +1047,6 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-    // Elementos DOM
     const themeToggle = document.getElementById("themeToggle");
     const dropzone = document.getElementById("dropzone");
     const fileInput = document.getElementById("fileInput");
@@ -1108,13 +1084,11 @@
     const modalFrame = document.getElementById("modalFrame");
     const closeModalBtn = document.getElementById("closeModalBtn");
 
-    // Estado da Aplicação
-    let filesQueue = []; // { id, file, name, origSize, pages, thumbUrl, compressedBlob, compressedUrl, newSize }
-    let activeMode = "presets"; // 'presets' | 'custom' | 'target'
+    let filesQueue = [];
+    let activeMode = "presets";
     let presetDpi = 110;
     let presetQuality = 0.65;
 
-    // Tema Claro / Escuro
     themeToggle.addEventListener("click", () => {
       document.body.classList.toggle("dark");
       themeToggle.textContent = document.body.classList.contains("dark")
@@ -1122,7 +1096,6 @@
         : "Modo Escuro";
     });
 
-    // Utilitário de Formatação de Bytes
     function formatarBytes(bytes) {
       if (bytes === 0) return "0 B";
       const k = 1024;
@@ -1137,7 +1110,25 @@
       );
     }
 
-    // Navegação entre Abas
+    // Libera a thread principal para o navegador desenhar a barra de progresso
+    function cederTela() {
+      return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    }
+
+    // Converte canvas para ArrayBuffer JPEG de forma rápida e leve
+    function canvasParaJpegBuffer(canvas, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return reject(new Error("Falha ao gerar imagem JPEG."));
+            blob.arrayBuffer().then(resolve).catch(reject);
+          },
+          "image/jpeg",
+          quality
+        );
+      });
+    }
+
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         tabBtns.forEach((b) => b.classList.remove("active"));
@@ -1148,7 +1139,6 @@
       });
     });
 
-    // Seleção de Predefinição
     presetCards.forEach((card) => {
       card.addEventListener("click", () => {
         presetCards.forEach((c) => c.classList.remove("active"));
@@ -1158,7 +1148,6 @@
       });
     });
 
-    // Sliders Personalizados
     dpiRange.addEventListener("input", () => {
       dpiVal.textContent = `${dpiRange.value} DPI`;
     });
@@ -1167,7 +1156,6 @@
       qualityVal.textContent = `${qualityRange.value}%`;
     });
 
-    // Upload e Drag & Drop
     dropzone.addEventListener("click", () => fileInput.click());
     addMoreBtn.addEventListener("click", () => fileInput.click());
 
@@ -1224,7 +1212,6 @@
         filesQueue.push(item);
         renderizarFila();
 
-        // Carrega contagem de páginas e gera miniatura da página 1
         try {
           const buffer = await file.arrayBuffer();
           const pdfDoc = await pdfjsLib.getDocument({ data: buffer }).promise;
@@ -1319,7 +1306,6 @@
         fileListEl.appendChild(div);
       });
 
-      // Eventos dos botões dinâmicos
       fileListEl.querySelectorAll("[data-remove]").forEach((btn) => {
         btn.addEventListener("click", () => removerArquivo(btn.dataset.remove));
       });
@@ -1336,7 +1322,6 @@
       });
     }
 
-    // Fechar Modal
     closeModalBtn.addEventListener("click", () => {
       previewModal.style.display = "none";
       modalFrame.src = "";
@@ -1349,17 +1334,20 @@
       }
     });
 
-    // Função de Compressão de um PDF com parâmetros específicos
-    async function comprimirComParametros(arrayBuffer, dpi, quality, grayscale, stripMeta, onPageProgress) {
-      const sourcePdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    // Renderiza todas as páginas de um sourcePdf já carregado
+    async function comprimirDocumento(sourcePdf, dpi, quality, grayscale, stripMeta, onPageProgress) {
       const newPdf = await PDFLib.PDFDocument.create();
-      const scale = dpi / 72; // PDF padrão base é 72 DPI
+      const scale = dpi / 72;
 
       const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { willReadFrequently: false });
+      const supportsFilter = typeof ctx.filter !== "undefined";
 
       for (let pageNum = 1; pageNum <= sourcePdf.numPages; pageNum++) {
-        if (onPageProgress) onPageProgress(pageNum, sourcePdf.numPages);
+        if (onPageProgress) {
+          onPageProgress(pageNum, sourcePdf.numPages);
+          await cederTela();
+        }
 
         const page = await sourcePdf.getPage(pageNum);
         const origViewport = page.getViewport({ scale: 1 });
@@ -1368,16 +1356,23 @@
         canvas.width = Math.max(1, Math.floor(renderViewport.width));
         canvas.height = Math.max(1, Math.floor(renderViewport.height));
 
+        ctx.save();
+        ctx.filter = "none";
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (grayscale && supportsFilter) {
+          ctx.filter = "grayscale(100%)";
+        }
 
         await page.render({
           canvasContext: ctx,
           viewport: renderViewport,
         }).promise;
+        ctx.restore();
 
-        // Aplica Escala de Cinza se marcado
-        if (grayscale) {
+        // Fallback caso o navegador não suporte ctx.filter
+        if (grayscale && !supportsFilter) {
           const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const data = imgData.data;
           for (let i = 0; i < data.length; i += 4) {
@@ -1387,16 +1382,15 @@
           ctx.putImageData(imgData, 0, 0);
         }
 
-        const jpegDataUrl = canvas.toDataURL("image/jpeg", quality);
-        const jpegBytes = await fetch(jpegDataUrl).then((r) => r.arrayBuffer());
+        const jpegBytes = await canvasParaJpegBuffer(canvas, quality);
         const embeddedImg = await newPdf.embedJpg(jpegBytes);
 
         const newPage = newPdf.addPage([origViewport.width, origViewport.height]);
         newPage.drawImage(embeddedImg, {
           x: 0,
           y: 0,
-          width: origViewport.width,
-          height: origViewport.height,
+          width: originalOrNumber(origViewport.width),
+          height: originalOrNumber(origViewport.height),
         });
       }
 
@@ -1413,14 +1407,38 @@
       return new Blob([bytes], { type: "application/pdf" });
     }
 
-    // Execução da Fila de Compressão
+    function originalOrNumber(v) {
+      return Number.isFinite(v) ? v : 595;
+    }
+
+    // Seleciona apenas as tentativas necessárias com base no orçamento de KB por página
+    function montarTentativasAlvo(targetBytes, numPages) {
+      const kbPorPagina = targetBytes / 1024 / Math.max(1, numPages);
+
+      const todas = [
+        { dpi: 130, quality: 0.72, minKbPage: 160 },
+        { dpi: 105, quality: 0.58, minKbPage: 95 },
+        { dpi: 85, quality: 0.45, minKbPage: 55 },
+        { dpi: 68, quality: 0.34, minKbPage: 32 },
+        { dpi: 52, quality: 0.24, minKbPage: 18 },
+        { dpi: 42, quality: 0.18, minKbPage: 0 },
+      ];
+
+      // Começa no nível compatível com o orçamento por página (evita testar resoluções altas em vão)
+      let startIdx = todas.findIndex((t) => kbPorPagina >= t.minKbPage);
+      if (startIdx === -1) startIdx = todas.length - 1;
+
+      return todas.slice(startIdx, startIdx + 3);
+    }
+
     compressBtn.addEventListener("click", async () => {
       if (filesQueue.length === 0) return;
 
       compressBtn.disabled = true;
       summaryCard.style.display = "none";
       progressWrap.style.display = "block";
-      atualizarProgresso(0, "Preparando arquivos...");
+      atualizarProgresso(1, "Carregando documento...");
+      await cederTela();
 
       const grayscale = grayscaleCheck.checked;
       const stripMeta = stripMetaCheck.checked;
@@ -1429,6 +1447,7 @@
         for (let idx = 0; idx < filesQueue.length; idx++) {
           const item = filesQueue[idx];
           const buffer = await item.file.arrayBuffer();
+          const sourcePdf = await pdfjsLib.getDocument({ data: buffer }).promise;
 
           if (item.compressedUrl) {
             URL.revokeObjectURL(item.compressedUrl);
@@ -1438,28 +1457,36 @@
           let finalBlob = null;
 
           if (activeMode === "target") {
-            const rawVal = parseFloat(targetSizeInput.value) || 500;
+            const rawVal = parseFloat(targetSizeInput.value) || 1;
             const mult = targetUnitSelect.value === "MB" ? 1024 * 1024 : 1024;
             const targetBytes = rawVal * mult;
 
-            // Níveis progressivos para tentar atingir o tamanho alvo
-            const tentativas = [
-              { dpi: 130, quality: 0.75 },
-              { dpi: 110, quality: 0.6 },
-              { dpi: 90, quality: 0.48 },
-              { dpi: 72, quality: 0.36 },
-              { dpi: 58, quality: 0.25 },
-            ];
+            const tentativas = montarTentativasAlvo(targetBytes, sourcePdf.numPages);
 
             for (let t = 0; t < tentativas.length; t++) {
               const { dpi, quality } = tentativas[t];
-              const pctBase = Math.round(((idx + t / tentativas.length) / filesQueue.length) * 100);
-              atualizarProgresso(
-                pctBase,
-                `Arquivo ${idx + 1}/${filesQueue.length}: ajustando para tamanho alvo (tentativa ${t + 1}/${tentativas.length})...`
+
+              const blobTentativa = await comprimirDocumento(
+                sourcePdf,
+                dpi,
+                quality,
+                grayscale,
+                stripMeta,
+                (pageNum, totalPages) => {
+                  const progTentativa = (pageNum - 1) / totalPages;
+                  const progArquivo = (t + progTentativa) / tentativas.length;
+                  const overall = Math.max(
+                    1,
+                    Math.round(((idx + progArquivo) / filesQueue.length) * 100)
+                  );
+                  atualizarProgresso(
+                    overall,
+                    `Tentativa ${t + 1}/${tentativas.length} (${dpi} DPI): página ${pageNum} de ${totalPages}...`
+                  );
+                }
               );
 
-              finalBlob = await comprimirComParametros(buffer, dpi, quality, grayscale, stripMeta);
+              finalBlob = blobTentativa;
               if (finalBlob.size <= targetBytes) break;
             }
           } else {
@@ -1467,19 +1494,20 @@
             const quality =
               activeMode === "custom" ? parseInt(qualityRange.value, 10) / 100 : presetQuality;
 
-            finalBlob = await comprimirComParametros(
-              buffer,
+            finalBlob = await comprimirDocumento(
+              sourcePdf,
               dpi,
               quality,
               grayscale,
               stripMeta,
               (pageNum, totalPages) => {
-                const overall = Math.round(
-                  ((idx + (pageNum - 1) / totalPages) / filesQueue.length) * 100
+                const overall = Math.max(
+                  1,
+                  Math.round(((idx + (pageNum - 1) / totalPages) / filesQueue.length) * 100)
                 );
                 atualizarProgresso(
                   overall,
-                  `Arquivo ${idx + 1}/${filesQueue.length} (${item.name}): página ${pageNum} de ${totalPages}...`
+                  `Arquivo ${idx + 1}/${filesQueue.length}: página ${pageNum} de ${totalPages}...`
                 );
               }
             );
@@ -1491,7 +1519,7 @@
           renderizarFila();
         }
 
-        atualizarProgresso(100, "Todos os arquivos foram processados!");
+        atualizarProgresso(100, "Compressão concluída!");
         atualizarResumoGeral();
       } catch (err) {
         console.error(err);
@@ -1526,7 +1554,6 @@
       summaryCard.style.display = "block";
     }
 
-    // Download em ZIP para múltiplos arquivos
     downloadZipBtn.addEventListener("click", async () => {
       const prontos = filesQueue.filter((f) => f.compressedBlob);
       if (prontos.length === 0) return;
