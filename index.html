@@ -853,28 +853,28 @@
 
         <div class="tab-pane active" id="tab-presets">
           <div class="preset-list">
-            <div class="preset-card" data-dpi="150" data-quality="0.82">
+            <div class="preset-card" data-dpi="130" data-quality="0.72">
               <div>
                 <div class="preset-title">Compressão Baixa</div>
                 <div class="preset-desc">Alta nitidez para documentos e gráficos detalhados.</div>
               </div>
-              <span class="preset-tag">150 DPI • 82%</span>
+              <span class="preset-tag">130 DPI • 72%</span>
             </div>
 
-            <div class="preset-card active" data-dpi="110" data-quality="0.65">
+            <div class="preset-card active" data-dpi="96" data-quality="0.55">
               <div>
                 <div class="preset-title">Compressão Média (Recomendada)</div>
                 <div class="preset-desc">Melhor equilíbrio entre leitura nítida e arquivo leve.</div>
               </div>
-              <span class="preset-tag">110 DPI • 65%</span>
+              <span class="preset-tag">96 DPI • 55%</span>
             </div>
 
-            <div class="preset-card" data-dpi="72" data-quality="0.42">
+            <div class="preset-card" data-dpi="68" data-quality="0.38">
               <div>
                 <div class="preset-title">Compressão Extrema</div>
                 <div class="preset-desc">Redução máxima para envio rápido por e-mail ou portais.</div>
               </div>
-              <span class="preset-tag">72 DPI • 42%</span>
+              <span class="preset-tag">68 DPI • 38%</span>
             </div>
           </div>
         </div>
@@ -883,26 +883,26 @@
           <div class="control-group">
             <div class="control-header">
               <span>Resolução da Página (DPI)</span>
-              <span id="dpiVal">110 DPI</span>
+              <span id="dpiVal">96 DPI</span>
             </div>
-            <input type="range" id="dpiRange" min="40" max="250" step="5" value="110" />
+            <input type="range" id="dpiRange" min="40" max="220" step="4" value="96" />
             <div class="range-hints">
               <span>40 DPI (Ultra leve)</span>
-              <span>150 DPI</span>
-              <span>250 DPI (Mais nítido)</span>
+              <span>130 DPI</span>
+              <span>220 DPI (Mais nítido)</span>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-header">
               <span>Qualidade da Imagem (JPEG)</span>
-              <span id="qualityVal">65%</span>
+              <span id="qualityVal">55%</span>
             </div>
-            <input type="range" id="qualityRange" min="15" max="95" step="5" value="65" />
+            <input type="range" id="qualityRange" min="15" max="90" step="5" value="55" />
             <div class="range-hints">
               <span>15% (Menor peso)</span>
-              <span>55%</span>
-              <span>95% (Máxima qualidade)</span>
+              <span>50%</span>
+              <span>90% (Máxima qualidade)</span>
             </div>
           </div>
         </div>
@@ -912,23 +912,23 @@
             <span>Tamanho máximo desejado por arquivo</span>
           </label>
           <div class="target-row">
-            <input type="number" id="targetSizeInput" class="target-input" min="20" step="any" value="1" />
+            <input type="number" id="targetSizeInput" class="target-input" min="20" step="any" value="2" />
             <select id="targetUnitSelect" class="target-select">
               <option value="KB">KB</option>
               <option value="MB" selected>MB</option>
             </select>
           </div>
           <p class="helper-note">
-            O compressor calcula a densidade ideal por página e ajusta a resolução e a qualidade automaticamente para tentar ficar abaixo do limite informado.
+            O compressor reduz progressivamente o DPI e a qualidade até o PDF ficar igual ou abaixo do limite informado.
           </p>
         </div>
 
         <div class="extra-options">
           <label class="check-row">
-            <input type="checkbox" id="grayscaleCheck" />
+            <input type="checkbox" id="grayscaleCheck" checked />
             <div>
               <strong>Converter para Escala de Cinza (Preto e Branco)</strong>
-              <small>Remove informações de cor, reduzindo ainda mais o tamanho do PDF.</small>
+              <small>Recomendado para contratos e documentos; evita que páginas fiquem mais pesadas.</small>
             </div>
           </label>
 
@@ -965,19 +965,19 @@
         </div>
         <div class="feat-card">
           <h3>Tamanho Alvo Exato (KB ou MB)</h3>
-          <p>Precisa enviar um documento em um sistema público que aceita no máximo 500 KB ou 1 MB? Defina a meta e a ferramenta ajusta a compressão automaticamente.</p>
+          <p>Precisa enviar um documento em um sistema que aceita no máximo 500 KB, 2 MB ou 5 MB? Defina a meta e a ferramenta ajusta a compressão automaticamente.</p>
         </div>
         <div class="feat-card">
           <h3>Processamento em Lote e ZIP</h3>
-          <p>Adicione dezenas de arquivos PDF simultaneamente, acompanhe o percentual reduzido de cada um e baixe tudo em um único pacote .ZIP.</p>
+          <p>Adicione vários arquivos PDF simultaneamente, acompanhe o percentual reduzido de cada um e baixe tudo em um único pacote .ZIP.</p>
         </div>
         <div class="feat-card">
           <h3>Controle Fino de DPI e Qualidade</h3>
-          <p>Escolha entre predefinições rápidas ou ajuste manualmente o DPI (40 a 250) e a taxa de compressão JPEG conforme o tipo de documento.</p>
+          <p>Escolha entre predefinições rápidas ou ajuste manualmente o DPI (40 a 220) e a taxa de compressão JPEG conforme o tipo de documento.</p>
         </div>
         <div class="feat-card">
           <h3>Modo Escala de Cinza</h3>
-          <p>Converta contratos, boletos, apostilas e documentos digitalizados para tons de cinza para economizar até 40% a mais de espaço.</p>
+          <p>Converta contratos, boletos, apostilas e documentos digitalizados para tons de cinza para economizar espaço e manter o texto legível.</p>
         </div>
         <div class="feat-card">
           <h3>Pré-visualização Antes de Baixar</h3>
@@ -1011,19 +1011,15 @@
       <div class="faq-wrap">
         <details open>
           <summary>Meus documentos confidenciais ficam seguros?</summary>
-          <p>Sim. Nenhum arquivo trafega pela internet durante a compressão. Todo o processamento usa JavaScript localmente no seu navegador, funcionando inclusive offline após o carregamento da página.</p>
+          <p>Sim. Nenhum arquivo trafega pela internet durante a compressão. Todo o processamento usa JavaScript localmente no seu navegador.</p>
         </details>
         <details>
           <summary>Como funciona o modo "Tamanho Alvo"?</summary>
-          <p>Quando você informa um limite (por exemplo, 1 MB para um arquivo de 26 páginas), a ferramenta estima o orçamento de KB por página e escolhe automaticamente o DPI e a qualidade adequados para atingir a meta com o máximo de legibilidade possível.</p>
+          <p>A ferramenta estima o tamanho médio por página e testa níveis progressivos de DPI e qualidade até o arquivo final ficar igual ou menor que o limite definido.</p>
         </details>
         <details>
-          <summary>Por que alguns arquivos reduzem mais do que outros?</summary>
-          <p>PDFs digitalizados ou com muitas fotografias em alta resolução costumam reduzir entre 60% e 85%. Arquivos que contêm apenas texto vetorial puro já são naturalmente leves e apresentam redução menor.</p>
-        </details>
-        <details>
-          <summary>Consigo comprimir PDFs protegidos por senha?</summary>
-          <p>Não. Por segurança, arquivos criptografados com senha de abertura precisam ser desbloqueados antes de serem carregados na ferramenta.</p>
+          <summary>Por que contratos digitalizados podem crescer se a Escala de Cinza estiver desmarcada?</summary>
+          <p>Muitos PDFs escaneados originalmente são arquivos em preto e branco puro (1-bit). Se forem convertidos para JPEG colorido em alta resolução, ocupam mais espaço. Com a opção Escala de Cinza ativada, o arquivo reduz drasticamente.</p>
         </details>
       </div>
     </section>
@@ -1086,8 +1082,8 @@
 
     let filesQueue = [];
     let activeMode = "presets";
-    let presetDpi = 110;
-    let presetQuality = 0.65;
+    let presetDpi = 96;
+    let presetQuality = 0.55;
 
     themeToggle.addEventListener("click", () => {
       document.body.classList.toggle("dark");
@@ -1110,12 +1106,10 @@
       );
     }
 
-    // Libera a thread principal para o navegador desenhar a barra de progresso
     function cederTela() {
       return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
     }
 
-    // Converte canvas para ArrayBuffer JPEG de forma rápida e leve
     function canvasParaJpegBuffer(canvas, quality) {
       return new Promise((resolve, reject) => {
         canvas.toBlob(
@@ -1208,6 +1202,7 @@
           compressedBlob: null,
           compressedUrl: null,
           newSize: null,
+          note: "",
         };
         filesQueue.push(item);
         renderizarFila();
@@ -1280,7 +1275,7 @@
           if (diff > 0) {
             resultHtml = `<span class="file-result-badge">${formatarBytes(item.newSize)} (-${pct}%)</span>`;
           } else {
-            resultHtml = `<span class="file-result-badge warn">${formatarBytes(item.newSize)} (Já otimizado)</span>`;
+            resultHtml = `<span class="file-result-badge warn">${formatarBytes(item.newSize)} (${item.note || "Sem redução adicional"})</span>`;
           }
 
           const outName = item.name.replace(/\.pdf$/i, "") + "-comprimido.pdf";
@@ -1334,7 +1329,6 @@
       }
     });
 
-    // Renderiza todas as páginas de um sourcePdf já carregado
     async function comprimirDocumento(sourcePdf, dpi, quality, grayscale, stripMeta, onPageProgress) {
       const newPdf = await PDFLib.PDFDocument.create();
       const scale = dpi / 72;
@@ -1371,7 +1365,6 @@
         }).promise;
         ctx.restore();
 
-        // Fallback caso o navegador não suporte ctx.filter
         if (grayscale && !supportsFilter) {
           const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const data = imgData.data;
@@ -1389,8 +1382,8 @@
         newPage.drawImage(embeddedImg, {
           x: 0,
           y: 0,
-          width: originalOrNumber(origViewport.width),
-          height: originalOrNumber(origViewport.height),
+          width: Number.isFinite(origViewport.width) ? origViewport.width : 595,
+          height: Number.isFinite(origViewport.height) ? origViewport.height : 842,
         });
       }
 
@@ -1407,28 +1400,24 @@
       return new Blob([bytes], { type: "application/pdf" });
     }
 
-    function originalOrNumber(v) {
-      return Number.isFinite(v) ? v : 595;
-    }
-
-    // Seleciona apenas as tentativas necessárias com base no orçamento de KB por página
-    function montarTentativasAlvo(targetBytes, numPages) {
+    // Gera a sequência de tentativas até o limite mínimo, garantindo que sempre tente descer se necessário
+    function montarTentativasAlvo(targetBytes, numPages, userGrayscale) {
       const kbPorPagina = targetBytes / 1024 / Math.max(1, numPages);
 
-      const todas = [
-        { dpi: 130, quality: 0.72, minKbPage: 160 },
-        { dpi: 105, quality: 0.58, minKbPage: 95 },
-        { dpi: 85, quality: 0.45, minKbPage: 55 },
-        { dpi: 68, quality: 0.34, minKbPage: 32 },
-        { dpi: 52, quality: 0.24, minKbPage: 18 },
-        { dpi: 42, quality: 0.18, minKbPage: 0 },
+      const niveis = [
+        { dpi: 115, quality: 0.62, gray: userGrayscale, maxKbPage: 220 },
+        { dpi: 96,  quality: 0.52, gray: userGrayscale, maxKbPage: 140 },
+        { dpi: 82,  quality: 0.42, gray: true,          maxKbPage: 90  },
+        { dpi: 68,  quality: 0.34, gray: true,          maxKbPage: 55  },
+        { dpi: 56,  quality: 0.26, gray: true,          maxKbPage: 34  },
+        { dpi: 45,  quality: 0.20, gray: true,          maxKbPage: 0   },
       ];
 
-      // Começa no nível compatível com o orçamento por página (evita testar resoluções altas em vão)
-      let startIdx = todas.findIndex((t) => kbPorPagina >= t.minKbPage);
-      if (startIdx === -1) startIdx = todas.length - 1;
+      let startIdx = niveis.findIndex((n) => kbPorPagina >= n.maxKbPage);
+      if (startIdx === -1) startIdx = niveis.length - 1;
 
-      return todas.slice(startIdx, startIdx + 3);
+      // Retorna do ponto inicial estimado até o último nível para garantir que atinja a meta
+      return niveis.slice(startIdx);
     }
 
     compressBtn.addEventListener("click", async () => {
@@ -1455,22 +1444,23 @@
           }
 
           let finalBlob = null;
+          let menorBlobObtido = null;
 
           if (activeMode === "target") {
-            const rawVal = parseFloat(targetSizeInput.value) || 1;
+            const rawVal = parseFloat(targetSizeInput.value) || 2;
             const mult = targetUnitSelect.value === "MB" ? 1024 * 1024 : 1024;
             const targetBytes = rawVal * mult;
 
-            const tentativas = montarTentativasAlvo(targetBytes, sourcePdf.numPages);
+            const tentativas = montarTentativasAlvo(targetBytes, sourcePdf.numPages, grayscale);
 
             for (let t = 0; t < tentativas.length; t++) {
-              const { dpi, quality } = tentativas[t];
+              const { dpi, quality, gray } = tentativas[t];
 
               const blobTentativa = await comprimirDocumento(
                 sourcePdf,
                 dpi,
                 quality,
-                grayscale,
+                gray,
                 stripMeta,
                 (pageNum, totalPages) => {
                   const progTentativa = (pageNum - 1) / totalPages;
@@ -1481,12 +1471,16 @@
                   );
                   atualizarProgresso(
                     overall,
-                    `Tentativa ${t + 1}/${tentativas.length} (${dpi} DPI): página ${pageNum} de ${totalPages}...`
+                    `Ajuste ${t + 1}/${tentativas.length} (${dpi} DPI): página ${pageNum} de ${totalPages}...`
                   );
                 }
               );
 
-              finalBlob = blobTentativa;
+              if (!menorBlobObtido || blobTentativa.size < menorBlobObtido.size) {
+                menorBlobObtido = blobTentativa;
+              }
+
+              finalBlob = menorBlobObtido;
               if (finalBlob.size <= targetBytes) break;
             }
           } else {
@@ -1513,9 +1507,18 @@
             );
           }
 
-          item.compressedBlob = finalBlob;
-          item.newSize = finalBlob.size;
-          item.compressedUrl = URL.createObjectURL(finalBlob);
+          // Evita entregar um arquivo maior que o original se o PDF já for texto vetorial puro
+          if (finalBlob.size >= item.origSize) {
+            item.compressedBlob = item.file;
+            item.newSize = item.origSize;
+            item.note = "Original mantido (já estava no tamanho mínimo)";
+          } else {
+            item.compressedBlob = finalBlob;
+            item.newSize = finalBlob.size;
+            item.note = "";
+          }
+
+          item.compressedUrl = URL.createObjectURL(item.compressedBlob);
           renderizarFila();
         }
 
